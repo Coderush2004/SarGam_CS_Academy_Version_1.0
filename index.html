@@ -1,0 +1,3422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#140c08">
+
+<meta name="description"
+      content="SarGamCS Academy - Mathematics,
+      Computer Science, AI and Machine Learning.">
+
+<title>SarGamCS Academy | Learn Today. Build Tomorrow.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+
+/* ====================================================
+   DESIGN SYSTEM
+==================================================== */
+
+:root {
+
+  color-scheme: dark;
+
+  --bg: #140c08;
+  --surface: #21140e;
+  --card: #302018;
+  --brown: #503021;
+  --gold: #edbd83;
+  --gold-dark: #b9824c;
+  --text: #fff4e8;
+  --muted: #bfa99a;
+  --border: rgba(237,189,131,.18);
+  --green: #91c9a4;
+  --red: #ffaaa0;
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  font-family: "Manrope", Arial, sans-serif;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      #50302188,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 0% 55%,
+      #39231866,
+      transparent 30%
+    ),
+    var(--bg);
+
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.success {
+  color: var(--green);
+}
+
+.error {
+  color: var(--red);
+}
+
+.glass {
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.065),
+    rgba(255,255,255,.015)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 45px #0003;
+
+}
+
+.card {
+  padding: 25px;
+  min-width: 0;
+}
+
+.eyebrow {
+
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+h1 {
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(42px, 6vw, 78px);
+  margin-bottom: 22px;
+  letter-spacing: -2px;
+
+}
+
+h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+section {
+  margin: 75px 0;
+  scroll-margin-top: 110px;
+}
+
+.grid {
+
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+
+}
+
+.grid-two {
+
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+
+}
+
+.actions {
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+}
+
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+
+.btn {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 20px;
+
+  background: linear-gradient(
+    135deg,#f5d4a9,#c18a50
+  );
+
+  color: #21140e;
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  font-weight: 800;
+  font-size: 13px;
+  transition: .2s ease;
+
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+
+  background: #ffffff06;
+  color: var(--text);
+  border-color: var(--border);
+
+}
+
+.btn-danger {
+
+  background: #a33b3020;
+  color: var(--red);
+  border-color: #a33b3055;
+
+}
+
+.btn-green {
+
+  background: #2e6845;
+  color: #ffffff;
+
+}
+
+.full-width {
+  width: 100%;
+}
+
+
+/* ====================================================
+   NAVIGATION
+==================================================== */
+
+header {
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #21140eee;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+
+}
+
+.navbar {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 78px;
+  gap: 15px;
+
+}
+
+.brand {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 19px;
+
+}
+
+.logo {
+
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#edbd83,#9c6237);
+  color: #21140e;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 30px;
+
+}
+
+.brand small {
+
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+
+}
+
+.navlinks {
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+
+}
+
+.navlinks a:hover {
+  color: var(--gold);
+}
+
+#menuToggle {
+  display: none;
+}
+
+
+/* ====================================================
+   PUBLIC WEBSITE
+==================================================== */
+
+.hero {
+
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 500px;
+  padding: clamp(25px,5vw,65px);
+  margin-top: 30px;
+
+  background: linear-gradient(
+    135deg,#38231dbb,#56352344
+  );
+
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 550px;
+}
+
+.hero .actions {
+  margin-top: 25px;
+}
+
+.hero-visual {
+  padding: 20px;
+}
+
+.subject {
+
+  padding: 22px 12px;
+  border-bottom: 1px solid var(--border);
+
+}
+
+.subject:last-child {
+  border-bottom: none;
+}
+
+.subject h3 {
+  color: var(--gold);
+}
+
+.subject p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.price {
+
+  color: var(--gold);
+  font-size: 43px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 15px 0;
+
+}
+
+.price small {
+
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0;
+
+}
+
+.course-card {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+.course-card .btn {
+  margin-top: auto;
+}
+
+.featured {
+
+  border-color: #d4a373;
+
+  background: linear-gradient(
+    145deg,#70472d55,#ffffff08
+  );
+
+}
+
+.features {
+
+  padding-left: 20px;
+  margin: 20px 0;
+  font-size: 14px;
+
+}
+
+.features li {
+  margin-bottom: 9px;
+}
+
+.founder {
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 35px;
+
+}
+
+.avatar {
+
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#d4a373,#60402b);
+  font-size: 32px;
+  font-weight: 800;
+  flex-shrink: 0;
+
+}
+
+details {
+
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+footer {
+
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 13px;
+
+}
+
+
+/* ====================================================
+   FORM ELEMENTS
+==================================================== */
+
+label {
+
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 10px 0 6px;
+
+}
+
+input, select, textarea {
+
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  margin-bottom: 12px;
+
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--gold);
+}
+
+dialog {
+
+  width: min(490px,92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: #25160f;
+  color: var(--text);
+
+}
+
+dialog::backdrop {
+
+  background: #080403cc;
+  backdrop-filter: blur(8px);
+
+}
+
+.dialog-heading {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+}
+
+
+/* ====================================================
+   DASHBOARD
+==================================================== */
+
+.dashboard {
+
+  display: grid;
+  grid-template-columns: 220px minmax(0,1fr);
+  gap: 22px;
+  margin: 30px 0 60px;
+  min-height: 75vh;
+
+}
+
+.sidebar {
+
+  padding: 16px;
+  align-self: start;
+  position: sticky;
+  top: 100px;
+
+}
+
+.sidebar button {
+
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+
+  background: #edbd8312;
+  color: var(--gold);
+  border-color: var(--border);
+
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.dashboard-heading {
+
+  padding: 25px;
+  margin-bottom: 22px;
+
+}
+
+.dashboard-heading h2 {
+  margin-bottom: 6px;
+}
+
+.stat {
+
+  font-size: 37px;
+  color: var(--gold);
+  font-weight: 800;
+
+}
+
+.dashboard-main .grid {
+  margin-bottom: 22px;
+}
+
+.toolbar {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+
+  text-align: left;
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  font-size: 13px;
+
+}
+
+th {
+
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+
+}
+
+
+/* ====================================================
+   CLASS CARDS AND COUNTDOWN
+==================================================== */
+
+.class-card {
+
+  padding: 25px;
+  margin-bottom: 18px;
+
+}
+
+.class-top {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+
+}
+
+.badge {
+
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #edbd8315;
+  color: var(--gold);
+
+}
+
+.badge-live {
+
+  color: var(--green);
+  background: #91c9a41a;
+
+}
+
+.badge-cancelled {
+
+  color: var(--red);
+  background: #ffaaa01a;
+
+}
+
+.class-meta {
+
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0;
+
+}
+
+.countdown {
+
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin: 16px 0;
+
+}
+
+.countdown-box {
+
+  text-align: center;
+  padding: 16px 6px;
+  border-radius: 12px;
+  background: #140c08;
+  border: 1px solid var(--border);
+
+}
+
+.countdown-box strong {
+
+  display: block;
+  color: var(--gold);
+  font-size: clamp(20px,4vw,34px);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.countdown-box small {
+
+  font-size: 11px;
+  color: var(--muted);
+
+}
+
+.announcement {
+
+  padding: 15px;
+  background: #edbd8309;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+}
+
+.live-message {
+
+  text-align: center;
+  color: var(--green);
+  padding: 20px;
+  font-size: 19px;
+  font-weight: 800;
+
+}
+
+.empty {
+
+  padding: 35px;
+  text-align: center;
+  color: var(--muted);
+
+}
+
+.toast {
+
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  padding: 15px 22px;
+  border: 1px solid var(--border);
+  background: #302018;
+  border-radius: 12px;
+  max-width: 90vw;
+  box-shadow: 0 10px 40px #0005;
+  font-size: 13px;
+
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* ====================================================
+   RESPONSIVE DESIGN
+==================================================== */
+
+@media(max-width:1000px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar button {
+    width: auto;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:800px) {
+
+  #menuToggle {
+    display: inline-flex;
+  }
+
+  .navlinks {
+
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: #25160f;
+    padding: 22px;
+    flex-direction: column;
+    align-items: stretch;
+
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+}
+
+@media(max-width:600px) {
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .brand small {
+    font-size: 8px;
+  }
+
+  .grid, .grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .founder {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  section {
+    margin: 45px 0;
+  }
+
+  .card, .class-card {
+    padding: 20px;
+  }
+
+  .sidebar button {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .countdown {
+    gap: 5px;
+  }
+
+  .countdown-box {
+    padding: 10px 3px;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+  <nav class="container navbar">
+
+    <a href="#home" class="brand">
+
+      <div class="logo">S</div>
+
+      <div>
+        SarGamCS Academy
+        <small>LEARN · BUILD · EXCEL</small>
+      </div>
+
+    </a>
+
+    <button id="menuToggle"
+            class="btn btn-secondary"
+            aria-label="Open menu"
+            onclick="toggleMenu()">
+      Menu
+    </button>
+
+    <div class="navlinks" id="navLinks">
+
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+
+      <button class="btn" onclick="openLogin()">
+        Portal Login
+      </button>
+
+    </div>
+
+    <button id="headerLogout"
+            class="btn btn-secondary hidden"
+            onclick="logout()">
+      Logout
+    </button>
+
+  </nav>
+
+</header>
+
+<main class="container">
+
+<!-- =================================================
+     PUBLIC WEBSITE
+================================================== -->
+
+<div id="publicPage">
+
+  <div id="home" class="hero glass">
+
+    <div>
+
+      <div class="eyebrow">
+        Live Online Academy · Future Skills
+      </div>
+
+      <h1>
+        Learn today.<br>
+        <span class="gold">Build tomorrow.</span>
+      </h1>
+
+      <p>
+        Empowering young minds through Mathematics,
+        Computer Science, Artificial Intelligence
+        and Machine Learning.
+      </p>
+
+      <p>
+        Strong academic foundations. Practical coding.
+        Future-ready education.
+      </p>
+
+      <div class="actions">
+
+        <a href="#courses" class="btn">
+          Explore Programs
+        </a>
+
+        <button class="btn btn-secondary"
+                onclick="openLogin()">
+          Student Portal
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="hero-visual glass">
+
+      <div class="subject">
+        <div class="eyebrow">01 / Think</div>
+        <h3>Mathematics</h3>
+        <p>Build confidence in problem solving.</p>
+      </div>
+
+      <div class="subject">
+        <div class="eyebrow">02 / Create</div>
+        <h3>Computer Science</h3>
+        <p>Learn programming and build projects.</p>
+      </div>
+
+      <div class="subject">
+        <div class="eyebrow">03 / Explore</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Discover intelligent technologies.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <section id="courses">
+
+    <div class="eyebrow">Our Programs</div>
+
+    <h2>Choose your learning path.</h2>
+
+    <p class="muted">
+      Affordable learning programs with school syllabus
+      coverage and practical technology education.
+    </p>
+
+    <p id="publicNotice" class="muted"></p>
+
+    <div id="courseCards" class="grid"></div>
+
+  </section>
+
+  <section id="curriculum">
+
+    <div class="eyebrow">Academic Curriculum</div>
+
+    <h2>From fundamentals to real projects.</h2>
+
+    <div class="grid">
+
+      <article class="glass card">
+
+        <h3 class="gold">Mathematics</h3>
+
+        <ul class="features">
+          <li>Number Systems</li>
+          <li>Arithmetic and Percentage</li>
+          <li>Algebra and Equations</li>
+          <li>Number Sequences</li>
+          <li>Geometry and Mensuration</li>
+          <li>School Syllabus Practice</li>
+        </ul>
+
+      </article>
+
+      <article class="glass card">
+
+        <h3 class="gold">Computer Science</h3>
+
+        <ul class="features">
+          <li>Computer Fundamentals</li>
+          <li>Python Programming</li>
+          <li>Loops and Functions</li>
+          <li>HTML and CSS</li>
+          <li>SQL and MySQL</li>
+          <li>Practical Coding Projects</li>
+        </ul>
+
+      </article>
+
+      <article class="glass card">
+
+        <h3 class="gold">AI & Machine Learning</h3>
+
+        <ul class="features">
+          <li>Introduction to AI</li>
+          <li>Machine Learning Fundamentals</li>
+          <li>Datasets and Data Bias</li>
+          <li>Training and Testing</li>
+          <li>Regression and Classification</li>
+          <li>Introduction to Deep Learning</li>
+        </ul>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="eyebrow">Why SarGamCS?</div>
+
+    <h2>Education beyond textbooks.</h2>
+
+    <div class="grid">
+
+      <div class="glass card">
+        <h3>Live Interactive Classes</h3>
+        <p class="muted">
+          Learn directly from your tutor through Google Meet.
+        </p>
+      </div>
+
+      <div class="glass card">
+        <h3>Practical Learning</h3>
+        <p class="muted">
+          Develop skills through coding and real projects.
+        </p>
+      </div>
+
+      <div class="glass card">
+        <h3>Personalised Guidance</h3>
+        <p class="muted">
+          Strengthen school academics and future-ready skills.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <div class="eyebrow">Meet Your Mentor</div>
+
+    <h2>Learn with Rohan Bose.</h2>
+
+    <div class="glass founder">
+
+      <div class="avatar">RB</div>
+
+      <div>
+
+        <div class="eyebrow">
+          Founder & Lead Educator
+        </div>
+
+        <h2>Rohan Bose</h2>
+
+        <p>B.Tech in Computer Science and Engineering</p>
+
+        <p>KIIT University</p>
+
+        <p class="gold">Placed in TCS and Coforge</p>
+
+        <p class="muted">
+          Passionate about making technology education
+          accessible, practical and engaging for students.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="eyebrow">FAQs</div>
+
+    <h2>For students and parents.</h2>
+
+    <details>
+      <summary>How are classes conducted?</summary>
+      <p>Live online classes through Google Meet.</p>
+    </details>
+
+    <details>
+      <summary>How do students join classes?</summary>
+      <p>
+        Log in using your UID and password.
+        Select Join Now when joining opens.
+      </p>
+    </details>
+
+    <details>
+      <summary>What if a class is rescheduled?</summary>
+      <p>
+        The revised schedule and announcement will
+        appear in your student dashboard.
+      </p>
+    </details>
+
+    <details>
+      <summary>Is school syllabus covered?</summary>
+      <p>
+        Yes, according to the selected program and grade.
+      </p>
+    </details>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="eyebrow">Contact Us</div>
+
+    <h2>Start your learning journey.</h2>
+
+    <div class="grid-two">
+
+      <div class="glass card">
+
+        <h3>Contact the Academy</h3>
+
+        <p>
+          Phone:
+          <a href="tel:+918585023345">
+            +91 85850 23345
+          </a>
+        </p>
+
+        <p style="overflow-wrap:anywhere">
+          Email:
+          <a href="mailto:sargamcsacademy@gmail.com">
+            sargamcsacademy@gmail.com
+          </a>
+        </p>
+
+        <p>
+          Instagram:
+          <a href="https://www.instagram.com/sargamcsacademy/"
+             target="_blank" rel="noopener noreferrer">
+            @sargamcsacademy
+          </a>
+        </p>
+
+        <a class="btn"
+           href="https://wa.me/918585023345"
+           target="_blank" rel="noopener noreferrer">
+          Contact on WhatsApp
+        </a>
+
+      </div>
+
+      <form id="enquiryForm" class="glass card">
+
+        <h3>Course Enquiry</h3>
+
+        <label for="enquiryName">Student / Parent Name</label>
+        <input id="enquiryName" required maxlength="100">
+
+        <label for="enquiryGrade">Student Class</label>
+        <input id="enquiryGrade" required maxlength="20">
+
+        <label for="enquiryCourse">Course</label>
+
+        <select id="enquiryCourse">
+          <option value="C1">C1 - Maths + CS + AI/ML</option>
+          <option value="C2">C2 - CS + AI/ML</option>
+          <option value="C3">C3 - Computer Science</option>
+        </select>
+
+        <button class="btn full-width">
+          Send WhatsApp Enquiry
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- =================================================
+     DASHBOARD
+================================================== -->
+
+<div id="dashboardPage" class="dashboard hidden">
+
+  <aside id="sidebar" class="sidebar glass"></aside>
+
+  <div class="dashboard-main">
+
+    <div id="dashboardHeading"
+         class="glass dashboard-heading"></div>
+
+    <div id="dashboardContent"></div>
+
+  </div>
+
+</div>
+
+</main>
+
+
+<!-- =================================================
+     LOGIN MODAL
+================================================== -->
+
+<dialog id="loginDialog">
+
+  <div class="dialog-heading">
+
+    <div class="logo">S</div>
+
+    <button class="btn btn-secondary"
+            onclick="closeLogin()">
+      Close
+    </button>
+
+  </div>
+
+  <div class="eyebrow">Academy Portal</div>
+
+  <h2>Welcome back.</h2>
+
+  <p class="muted">
+    Sign in to your personalised dashboard.
+  </p>
+
+  <form id="loginForm">
+
+    <label for="uid">Unique ID</label>
+
+    <input id="uid"
+           inputmode="numeric"
+           autocomplete="username"
+           maxlength="10"
+           required>
+
+    <label for="password">Password</label>
+
+    <input id="password"
+           type="password"
+           autocomplete="current-password"
+           maxlength="128"
+           required>
+
+    <label style="display:flex;gap:8px;align-items:center">
+
+      <input type="checkbox"
+             style="width:auto;margin:0"
+             onchange="togglePassword(this.checked)">
+
+      Show password
+
+    </label>
+
+    <p id="loginError" class="error" role="alert"></p>
+
+    <button id="loginButton" class="btn full-width">
+      Sign In
+    </button>
+
+  </form>
+
+</dialog>
+
+
+<!-- =================================================
+     CLASS SCHEDULE EDITOR
+================================================== -->
+
+<dialog id="classDialog">
+
+  <div class="dialog-heading">
+
+    <h3 id="classDialogTitle">Schedule Class</h3>
+
+    <button class="btn btn-secondary"
+            onclick="document.getElementById('classDialog').close()">
+      Close
+    </button>
+
+  </div>
+
+  <form id="classForm">
+
+    <input type="hidden" id="classId">
+
+    <label for="classCourse">Select Course</label>
+
+    <select id="classCourse" required></select>
+
+    <label for="classDate">Class Date</label>
+
+    <input type="date" id="classDate" required>
+
+    <div class="grid-two">
+
+      <div>
+
+        <label for="startTime">Start Time (IST)</label>
+
+        <input type="time" id="startTime" required>
+
+      </div>
+
+      <div>
+
+        <label for="endTime">End Time (IST)</label>
+
+        <input type="time" id="endTime" required>
+
+      </div>
+
+    </div>
+
+    <label for="classStatus">Class Status</label>
+
+    <select id="classStatus">
+
+      <option value="Scheduled">Scheduled</option>
+
+      <option value="Rescheduled">Rescheduled</option>
+
+      <option value="Cancelled">Cancelled</option>
+
+    </select>
+
+    <label for="meetLink">Google Meet Link (Optional)</label>
+
+    <input type="url"
+           id="meetLink"
+           placeholder="https://meet.google.com/...">
+
+    <p class="muted" style="font-size:12px">
+
+      Leave blank to use the default course meeting link.
+
+    </p>
+
+    <label for="announcement">Student Announcement</label>
+
+    <textarea id="announcement"
+              rows="4"
+              maxlength="1000"
+              placeholder="Enter revised class information..."></textarea>
+
+    <p id="classError" class="error" role="alert"></p>
+
+    <button id="saveClassButton"
+            class="btn full-width">
+
+      Save Class Schedule
+
+    </button>
+
+  </form>
+
+</dialog>
+
+
+<footer>
+
+  <div class="container">
+
+    <strong>SarGamCS Academy</strong>
+
+    <p>Learn Today. Build Tomorrow.</p>
+
+    <p>
+      © <span id="year"></span> SarGamCS Academy.
+      All Rights Reserved · Version 1.0
+    </p>
+
+  </div>
+
+</footer>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+
+<script>
+
+// =====================================================
+// 1. API CONFIGURATION
+// =====================================================
+
+const CONFIG = {
+
+  APP_NAME: "SarGamCS Academy",
+
+  VERSION: "1.0",
+
+  API_URL: "https://script.google.com/macros/s/AKfycbyCII9L-LDVZPecbdL_-CIo0yFyWNh7Wpz2XMjn72W2YO-HMM81TDZYGLl83q6tCTCk/exec",
+
+  WHATSAPP: "https://wa.me/918585023345",
+
+  SYNC_INTERVAL: 30000,
+
+  EARLY_JOIN_MINUTES: 5
+
+};
+
+
+// =====================================================
+// 2. APPLICATION STATE
+// =====================================================
+
+const $ = id => document.getElementById(id);
+
+let token = "";
+
+let role = "";
+
+let dashboard = null;
+
+let schedule = [];
+
+let currentPage = "overview";
+
+let serverOffset = 0;
+
+let syncTimer = null;
+
+let countdownTimer = null;
+
+let toastTimer = null;
+
+let syncBusy = false;
+
+let earlyJoin = CONFIG.EARLY_JOIN_MINUTES;
+
+
+// =====================================================
+// 3. DEFAULT PUBLIC COURSES
+// =====================================================
+
+const defaultCourses = [
+
+  {
+    id: "C1",
+    name: "Basic Mathematics + Computer Science + AI/ML",
+    days: "Tuesday, Thursday & Sunday",
+    time: "9:00 PM - 10:00 PM",
+    fee: "499"
+  },
+
+  {
+    id: "C2",
+    name: "Computer Science + AI/ML",
+    days: "Thursday & Sunday",
+    time: "8:00 PM - 9:00 PM",
+    fee: "450"
+  },
+
+  {
+    id: "C3",
+    name: "Computer Science",
+    days: "Sunday",
+    time: "8:00 PM - 9:00 PM",
+    fee: "350"
+  }
+
+];
+
+const features = {
+
+  C1: [
+    "Basic Mathematics",
+    "Computer Science school syllabus",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Practical coding projects"
+  ],
+
+  C2: [
+    "Computer Science school syllabus",
+    "Python and Web Development",
+    "SQL and MySQL",
+    "Artificial Intelligence and ML"
+  ],
+
+  C3: [
+    "Computer Science school syllabus",
+    "Programming fundamentals",
+    "Python, HTML and CSS",
+    "Database fundamentals"
+  ]
+
+};
+
+
+// =====================================================
+// 4. UTILITIES
+// =====================================================
+
+function esc(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char])
+  );
+
+}
+
+function notify(message) {
+
+  $("toast").textContent = message;
+
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    $("toast").classList.add("hidden");
+
+  }, 4000);
+
+}
+
+function now() {
+  return Date.now() + serverOffset;
+}
+
+function todayIST() {
+
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date(now()));
+
+  const get = type =>
+    parts.find(p => p.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+
+}
+
+function formatDate(date) {
+
+  return new Date(date + "T12:00:00+05:30")
+    .toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Kolkata"
+    });
+
+}
+
+function formatTime(time) {
+
+  const [hour, minute] = time.split(":").map(Number);
+
+  return `${hour % 12 || 12}:${
+    String(minute).padStart(2,"0")
+  } ${hour >= 12 ? "PM" : "AM"}`;
+
+}
+
+function validMeet(url) {
+
+  return /^https:\/\/meet\.google\.com\/[a-z0-9-]+(?:\?[^\s]*)?$/i
+    .test(url || "");
+
+}
+
+function toggleMenu() {
+
+  $("navLinks").classList.toggle("open");
+
+}
+
+function togglePassword(checked) {
+
+  $("password").type = checked ? "text" : "password";
+
+}
+
+
+// =====================================================
+// 5. API COMMUNICATION
+// =====================================================
+
+async function api(action, payload = {}) {
+
+  if (CONFIG.API_URL.includes("PASTE_YOUR")) {
+
+    throw new Error("Configure your Apps Script API URL.");
+
+  }
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(), 25000
+  );
+
+  try {
+
+    const response = await fetch(CONFIG.API_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=UTF-8"
+      },
+
+      credentials: "omit",
+
+      redirect: "follow",
+
+      signal: controller.signal,
+
+      body: JSON.stringify({
+        ...payload,
+        action
+      })
+
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to connect to server.");
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+
+      throw new Error(
+        result.message || "Request failed."
+      );
+
+    }
+
+    return result.data;
+
+  } catch (error) {
+
+    if (error.name === "AbortError") {
+
+      throw new Error("Server request timed out.");
+
+    }
+
+    if (error instanceof TypeError) {
+
+      throw new Error(
+        "API connection failed. Check deployment and CORS."
+      );
+
+    }
+
+    throw error;
+
+  } finally {
+
+    clearTimeout(timeout);
+
+  }
+
+}
+
+
+// =====================================================
+// 6. PUBLIC COURSE CARDS
+// =====================================================
+
+function courseCard(course, isPublic = true) {
+
+  const message = encodeURIComponent(
+    "Hello SarGamCS Academy, I am interested in "
+    + course.name
+  );
+
+  return `
+
+    <article class="glass card course-card
+      ${course.id === "C1" ? "featured" : ""}">
+
+      <div class="eyebrow">
+        ${esc(course.id)} · Learning Program
+      </div>
+
+      <h3>${esc(course.name)}</h3>
+
+      <div class="price">
+        ₹${esc(course.fee)}
+        <small>/ month</small>
+      </div>
+
+      <p class="muted">${esc(course.days)}</p>
+
+      <p>${esc(course.time)} IST</p>
+
+      <ul class="features">
+
+        ${(features[course.id] || []).map(item => `
+          <li>${esc(item)}</li>
+        `).join("")}
+
+      </ul>
+
+      ${isPublic ? `
+
+        <a class="btn"
+           href="${CONFIG.WHATSAPP}?text=${message}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Enquire Now
+
+        </a>
+
+      ` : ""}
+
+    </article>
+
+  `;
+
+}
+
+async function loadPublicData() {
+
+  $("courseCards").innerHTML =
+    defaultCourses.map(c => courseCard(c)).join("");
+
+  try {
+
+    const result = await api("publicData");
+
+    $("courseCards").innerHTML =
+      result.courses.map(c => courseCard(c)).join("");
+
+    $("publicNotice").textContent = "";
+
+  } catch (_) {
+
+    $("publicNotice").textContent =
+      "Showing default course information.";
+
+  }
+
+}
+
+
+// =====================================================
+// 7. AUTHENTICATION
+// =====================================================
+
+function openLogin() {
+
+  $("loginError").textContent = "";
+
+  $("navLinks").classList.remove("open");
+
+  $("loginDialog").showModal();
+
+}
+
+function closeLogin() {
+
+  $("password").value = "";
+
+  $("loginDialog").close();
+
+}
+
+$("loginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  $("loginError").textContent = "";
+
+  $("loginButton").disabled = true;
+
+  $("loginButton").textContent = "Signing in...";
+
+  try {
+
+    const result = await api("login", {
+
+      uid: $("uid").value.trim(),
+
+      password: $("password").value
+
+    });
+
+    token = result.token;
+
+    role = result.role;
+
+    await refreshDashboard();
+
+    await refreshSchedule(false);
+
+    closeLogin();
+
+    showDashboard();
+
+    startTimers();
+
+    notify("Login successful.");
+
+  } catch (error) {
+
+    const oldToken = token;
+
+    token = "";
+    role = "";
+    dashboard = null;
+    schedule = [];
+
+    if (oldToken) {
+      api("logout", { token: oldToken }).catch(() => {});
+    }
+
+    $("loginError").textContent = error.message;
+
+  } finally {
+
+    $("password").value = "";
+
+    $("loginButton").disabled = false;
+
+    $("loginButton").textContent = "Sign In";
+
+  }
+
+});
+
+
+// =====================================================
+// 8. DASHBOARD INITIALISATION
+// =====================================================
+
+async function refreshDashboard() {
+
+  const activeToken = token;
+
+  const result = await api(
+    role === "tutor"
+      ? "tutorDashboard"
+      : "studentDashboard",
+    { token: activeToken }
+  );
+
+  if (token !== activeToken) {
+    throw new Error("Session changed.");
+  }
+
+  dashboard = result;
+
+}
+
+function showDashboard() {
+
+  $("publicPage").classList.add("hidden");
+
+  $("navLinks").classList.add("hidden");
+
+  $("menuToggle").classList.add("hidden");
+
+  $("headerLogout").classList.remove("hidden");
+
+  $("dashboardPage").classList.remove("hidden");
+
+  $("dashboardHeading").innerHTML = `
+
+    <div class="eyebrow">
+      ${esc(role)} Portal · V1.0
+    </div>
+
+    <h2>Welcome, ${esc(dashboard.name || "Student")}</h2>
+
+    <p class="muted">
+      UID: ${esc(dashboard.uid)}
+      ${dashboard.grade
+        ? " · Class " + esc(dashboard.grade)
+        : ""}
+    </p>
+
+  `;
+
+  currentPage = "overview";
+
+  renderSidebar();
+
+  renderPage();
+
+  window.scrollTo(0,0);
+
+}
+
+function renderSidebar() {
+
+  const pages = role === "tutor"
+
+    ? [
+        ["overview","Overview"],
+        ["students","Students"],
+        ["courses","Courses"],
+        ["manage","Manage Classes"],
+        ["live","Live Classes"],
+        ["profile","Tutor Profile"]
+      ]
+
+    : [
+        ["overview","Overview"],
+        ["courses","My Course"],
+        ["live","Live Classes"],
+        ["profile","Tutor Details"]
+      ];
+
+  $("sidebar").innerHTML = pages.map(([id,label]) => `
+
+    <button class="${currentPage === id ? "active" : ""}"
+            onclick="navigate('${id}')">
+
+      ${label}
+
+    </button>
+
+  `).join("") + `
+
+    <button onclick="logout()">Logout</button>
+
+  `;
+
+}
+
+function navigate(page) {
+
+  currentPage = page;
+
+  renderSidebar();
+
+  renderPage();
+
+}
+
+function renderPage() {
+
+  if (!dashboard) return;
+
+  switch(currentPage) {
+
+    case "overview":
+      renderOverview();
+      break;
+
+    case "students":
+      renderStudents();
+      break;
+
+    case "courses":
+      renderCourses();
+      break;
+
+    case "manage":
+      renderManageClasses();
+      break;
+
+    case "live":
+      renderLiveClasses();
+      break;
+
+    case "profile":
+      renderProfile();
+      break;
+
+  }
+
+  updateCountdowns();
+
+}
+
+
+// =====================================================
+// 9. SCHEDULE SYNCHRONISATION
+// =====================================================
+
+async function refreshSchedule(render = true) {
+
+  const activeToken = token;
+
+  const sent = Date.now();
+
+  const result = await api("getClassSchedule", {
+    token: activeToken
+  });
+
+  if (token !== activeToken) return;
+
+  const received = Date.now();
+
+  serverOffset = result.server_time -
+    Math.round((sent + received) / 2);
+
+  earlyJoin = result.early_join_minutes;
+
+  const changed =
+    JSON.stringify(schedule) !==
+    JSON.stringify(result.classes);
+
+  schedule = result.classes;
+
+  if (render && changed &&
+      ["overview","live","manage"].includes(currentPage) &&
+      !$("classDialog").open) {
+
+    renderPage();
+
+  }
+
+}
+
+async function syncData() {
+
+  if (!token || syncBusy) return;
+
+  syncBusy = true;
+
+  const activeToken = token;
+
+  try {
+
+    await refreshDashboard();
+
+    if (token !== activeToken) return;
+
+    await refreshSchedule();
+
+  } catch (error) {
+
+    if (token !== activeToken) return;
+
+    if (error.message.includes("Session expired") ||
+        error.message.includes("Unauthorized")) {
+
+      await logout(false);
+
+      notify("Session expired. Please log in again.");
+
+    } else {
+
+      notify("Schedule refresh failed. Retrying shortly.");
+
+    }
+
+  } finally {
+
+    syncBusy = false;
+
+  }
+
+}
+
+function startTimers() {
+
+  clearInterval(syncTimer);
+
+  clearInterval(countdownTimer);
+
+  syncTimer = setInterval(
+    syncData,
+    CONFIG.SYNC_INTERVAL
+  );
+
+  countdownTimer = setInterval(
+    updateCountdowns,
+    1000
+  );
+
+}
+
+
+// =====================================================
+// 10. REAL-TIME CLASS STATE
+// =====================================================
+
+function getClassState(item) {
+
+  if (item.status === "Cancelled") {
+    return "Cancelled";
+  }
+
+  if (item.status === "Completed" ||
+      now() >= item.end_timestamp) {
+
+    return "Completed";
+
+  }
+
+  if (item.status === "Live" ||
+      now() >= item.start_timestamp) {
+
+    return "Live";
+
+  }
+
+  if (now() >= item.start_timestamp -
+      earlyJoin * 60000) {
+
+    return "Joining Open";
+
+  }
+
+  return "Upcoming";
+
+}
+
+function countdownValues(timestamp) {
+
+  const total = Math.max(
+    0,
+    Math.ceil((timestamp - now()) / 1000)
+  );
+
+  return [
+
+    Math.floor(total / 86400),
+
+    Math.floor(total % 86400 / 3600),
+
+    Math.floor(total % 3600 / 60),
+
+    total % 60
+
+  ].map(value => String(value).padStart(2,"0"));
+
+}
+
+function countdownHTML(item) {
+
+  const values = countdownValues(item.start_timestamp);
+
+  const labels = ["Days","Hours","Minutes","Seconds"];
+
+  return `
+
+    <p class="muted" style="text-align:center">
+
+      Class begins in
+
+    </p>
+
+    <div class="countdown">
+
+      ${values.map((value,i) => `
+
+        <div class="countdown-box">
+
+          <strong data-count="${i}">${value}</strong>
+
+          <small>${labels[i]}</small>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// 11. CLASS CARD COMPONENT
+// =====================================================
+
+function classCard(item, management = false) {
+
+  const state = getClassState(item);
+
+  const id = esc(item.class_id);
+
+  const canJoin = ["Live","Joining Open"].includes(state)
+    && item.has_meeting;
+
+  const stateClass = state === "Live"
+    ? "badge-live"
+    : state === "Cancelled"
+      ? "badge-cancelled"
+      : "";
+
+  return `
+
+    <article class="glass class-card"
+             data-class-id="${id}"
+             data-state="${esc(state)}"
+             data-management="${management}">
+
+      <div class="class-top">
+
+        <div class="eyebrow">
+          ${esc(item.course_id)} · Online Classroom
+        </div>
+
+        <span class="badge ${stateClass}">
+          ${esc(state)}
+        </span>
+
+      </div>
+
+      <h3>${esc(item.course_name)}</h3>
+
+      <p class="class-meta">
+        ${esc(formatDate(item.class_date))}
+      </p>
+
+      <p class="class-meta">
+        ${esc(formatTime(item.start_time))}
+        –
+        ${esc(formatTime(item.end_time))} IST
+      </p>
+
+      ${item.status === "Rescheduled"
+        ? '<p class="gold">Class Rescheduled</p>'
+        : ""}
+
+      ${item.announcement ? `
+
+        <div class="announcement">
+
+          <strong>Announcement</strong>
+
+          <div>${esc(item.announcement)}</div>
+
+        </div>
+
+      ` : ""}
+
+      ${state === "Upcoming" || state === "Joining Open"
+
+        ? countdownHTML(item)
+
+        : state === "Live"
+
+          ? '<div class="live-message">Class is now live!</div>'
+
+          : state === "Cancelled"
+
+            ? '<p class="error">This class has been cancelled.</p>'
+
+            : '<p class="muted">Class completed.</p>'
+
+      }
+
+      ${role === "student" ? `
+
+        <button class="btn full-width join-button"
+                data-id="${id}"
+                ${canJoin ? "" : "disabled"}>
+
+          ${canJoin
+
+            ? "Join Now"
+
+            : state === "Cancelled"
+
+              ? "Class Cancelled"
+
+              : state === "Completed"
+
+                ? "Class Ended"
+
+                : !item.has_meeting
+
+                  ? "Meeting Link Not Configured"
+
+                  : "Class Not Started Yet"
+
+          }
+
+        </button>
+
+        <p class="muted"
+           style="text-align:center;font-size:12px;margin-top:10px">
+
+          Joining opens ${earlyJoin} minutes before class.
+
+        </p>
+
+      ` : `
+
+        <div class="actions">
+
+          <button class="btn join-button"
+                  data-id="${id}"
+                  ${!item.has_meeting ||
+                    state === "Cancelled" ? "disabled" : ""}>
+
+            Open Google Meet
+
+          </button>
+
+          ${management ? `
+
+            <button class="btn btn-secondary edit-button"
+                    data-id="${id}">
+
+              Edit / Reschedule
+
+            </button>
+
+            ${!["Cancelled","Completed","Live"].includes(state)
+
+              && item.class_date === todayIST()
+
+              ? `
+
+                <button class="btn btn-green status-button"
+                        data-id="${id}"
+                        data-action="startClass">
+
+                  Start Class
+
+                </button>
+
+              ` : ""}
+
+            ${["Live","Joining Open"].includes(state)
+
+              ? `
+
+                <button class="btn btn-secondary status-button"
+                        data-id="${id}"
+                        data-action="endClass">
+
+                  End Class
+
+                </button>
+
+              ` : ""}
+
+            ${!["Cancelled","Completed"].includes(state)
+
+              ? `
+
+                <button class="btn btn-danger status-button"
+                        data-id="${id}"
+                        data-action="cancelClass">
+
+                  Cancel Class
+
+                </button>
+
+              ` : ""}
+
+          ` : ""}
+
+        </div>
+
+      `}
+
+    </article>
+
+  `;
+
+}
+
+
+// =====================================================
+// 12. COUNTDOWN UPDATES
+// =====================================================
+
+function updateCountdowns() {
+
+  if (!token) return;
+
+  document.querySelectorAll("[data-class-id]")
+    .forEach(card => {
+
+      const item = schedule.find(
+        c => c.class_id === card.dataset.classId
+      );
+
+      if (!item) return;
+
+      const state = getClassState(item);
+
+      // Rebuild only when the class state changes.
+
+      if (state !== card.dataset.state) {
+
+        card.outerHTML = classCard(
+          item,
+          card.dataset.management === "true"
+        );
+
+        return;
+
+      }
+
+      const values = countdownValues(
+        item.start_timestamp
+      );
+
+      card.querySelectorAll("[data-count]")
+        .forEach(element => {
+
+          element.textContent =
+            values[Number(element.dataset.count)];
+
+        });
+
+    });
+
+}
+
+
+// =====================================================
+// 13. STUDENT AND TUTOR OVERVIEW
+// =====================================================
+
+function statCard(label,value) {
+
+  return `
+
+    <div class="glass card">
+
+      <p class="muted">${esc(label)}</p>
+
+      <div class="stat">${esc(value)}</div>
+
+    </div>
+
+  `;
+
+}
+
+function renderOverview() {
+
+  const upcoming = schedule.filter(c =>
+
+    !["Completed","Cancelled"].includes(
+      getClassState(c)
+    )
+
+  );
+
+  const next = upcoming[0];
+
+  if (role === "tutor") {
+
+    $("dashboardContent").innerHTML = `
+
+      <div class="grid">
+
+        ${statCard("Total Students",dashboard.totalStudents)}
+
+        ${statCard("Active Students",dashboard.activeStudents)}
+
+        ${statCard("Total Courses",dashboard.courses.length)}
+
+      </div>
+
+      <h3>Course Enrolments</h3>
+
+      <div class="grid">
+
+        ${dashboard.courses.map(c =>
+
+          statCard(c.id + " Enrolments", c.enrolled)
+
+        ).join("")}
+
+      </div>
+
+      <div class="toolbar">
+
+        <h3>Upcoming Class</h3>
+
+        <button class="btn"
+                onclick="navigate('manage')">
+
+          Manage Classes
+
+        </button>
+
+      </div>
+
+      ${next
+
+        ? classCard(next,true)
+
+        : '<div class="glass empty">No upcoming classes.</div>'
+
+      }
+
+    `;
+
+  } else {
+
+    $("dashboardContent").innerHTML = `
+
+      <h3>Your Next Class</h3>
+
+      ${next
+
+        ? classCard(next)
+
+        : '<div class="glass empty">No upcoming class scheduled.</div>'
+
+      }
+
+      ${schedule.filter(c =>
+
+        c.class_date === todayIST() &&
+        c.status === "Cancelled"
+
+      ).map(c => classCard(c)).join("")}
+
+      <h3>Your Enrolled Program</h3>
+
+      ${dashboard.course
+
+        ? courseCard(dashboard.course,false)
+
+        : '<div class="glass empty">No course assigned.</div>'
+
+      }
+
+    `;
+
+  }
+
+}
+
+
+// =====================================================
+// 14. STUDENT DIRECTORY
+// =====================================================
+
+function renderStudents() {
+
+  if (role !== "tutor") return;
+
+  $("dashboardContent").innerHTML = `
+
+    <div class="glass card">
+
+      <div class="eyebrow">Tutor Workspace</div>
+
+      <h2>Student Directory</h2>
+
+      <input id="studentSearch"
+             placeholder="Search student name or UID"
+             oninput="filterStudents()">
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>UID</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Course</th>
+              <th>Status</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="studentRows"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  `;
+
+  filterStudents();
+
+}
+
+function filterStudents() {
+
+  const query = $("studentSearch").value.toLowerCase();
+
+  const students = dashboard.students.filter(s =>
+
+    s.name.toLowerCase().includes(query) ||
+    s.uid.includes(query)
+
+  );
+
+  $("studentRows").innerHTML = students.map(s => `
+
+    <tr>
+
+      <td>${esc(s.uid)}</td>
+
+      <td>${esc(s.name || "Not entered")}</td>
+
+      <td>${esc(s.grade)}</td>
+
+      <td>${esc(s.course)}</td>
+
+      <td class="${s.status === "active" ? "success" : "error"}">
+
+        ${esc(s.status)}
+
+      </td>
+
+    </tr>
+
+  `).join("") || '<tr><td colspan="5">No students found.</td></tr>';
+
+}
+
+
+// =====================================================
+// 15. COURSE PAGE
+// =====================================================
+
+function renderCourses() {
+
+  const courses = role === "tutor"
+
+    ? dashboard.courses
+
+    : dashboard.course
+
+      ? [dashboard.course]
+
+      : [];
+
+  $("dashboardContent").innerHTML = `
+
+    <h2>${role === "tutor" ? "All Courses" : "My Course"}</h2>
+
+    <div class="grid">
+
+      ${courses.map(c => courseCard(c,false)).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// 16. LIVE CLASSES
+// =====================================================
+
+function renderLiveClasses() {
+
+  $("dashboardContent").innerHTML = `
+
+    <div class="eyebrow">Online Classroom</div>
+
+    <h2>Class Schedule</h2>
+
+    <p class="muted">
+
+      Schedule automatically synchronises every 30 seconds.
+
+    </p>
+
+    ${schedule.map(c => classCard(c)).join("")
+
+      || '<div class="glass empty">No scheduled classes.</div>'}
+
+  `;
+
+}
+
+
+// =====================================================
+// 17. TUTOR CLASS MANAGEMENT
+// =====================================================
+
+function renderManageClasses() {
+
+  if (role !== "tutor") return;
+
+  $("dashboardContent").innerHTML = `
+
+    <div class="toolbar">
+
+      <div>
+
+        <div class="eyebrow">Tutor Workspace</div>
+
+        <h2>Manage Classes</h2>
+
+      </div>
+
+      <button class="btn"
+              onclick="openClassEditor()">
+
+        + Schedule Class
+
+      </button>
+
+    </div>
+
+    <p class="muted">
+
+      Edit individual sessions without changing the
+      permanent weekly timetable.
+
+    </p>
+
+    <div class="glass card" style="margin-bottom:20px">
+
+      <label for="scheduleFilter">Filter Course</label>
+
+      <select id="scheduleFilter"
+              onchange="renderManagedList()">
+
+        <option value="">All Courses</option>
+
+        ${dashboard.courses.map(c => `
+
+          <option value="${esc(c.id)}">
+
+            ${esc(c.id)} — ${esc(c.name)}
+
+          </option>
+
+        `).join("")}
+
+      </select>
+
+    </div>
+
+    <div id="managedList"></div>
+
+  `;
+
+  renderManagedList();
+
+}
+
+function renderManagedList() {
+
+  const course = $("scheduleFilter").value;
+
+  const items = schedule.filter(c =>
+
+    !course || c.course_id === course
+
+  );
+
+  $("managedList").innerHTML = items
+
+    .map(c => classCard(c,true)).join("")
+
+    || '<div class="glass empty">No classes found.</div>';
+
+}
+
+
+// =====================================================
+// 18. OPEN CLASS EDITOR
+// =====================================================
+
+function openClassEditor(id = "") {
+
+  if (role !== "tutor") return;
+
+  const item = schedule.find(
+    c => c.class_id === id
+  );
+
+  $("classForm").reset();
+
+  $("classError").textContent = "";
+
+  $("classId").value = item ? item.class_id : "";
+
+  $("classDialogTitle").textContent = item
+
+    ? "Edit / Reschedule Class"
+
+    : "Schedule New Class";
+
+  $("classCourse").innerHTML = dashboard.courses.map(c => `
+
+    <option value="${esc(c.id)}">
+
+      ${esc(c.id)} — ${esc(c.name)}
+
+    </option>
+
+  `).join("");
+
+  $("classCourse").disabled = Boolean(item);
+
+  $("classCourse").value = item
+
+    ? item.course_id
+
+    : dashboard.courses[0].id;
+
+  $("classDate").value = item
+
+    ? item.class_date
+
+    : todayIST();
+
+  $("startTime").value = item
+
+    ? item.start_time
+
+    : "21:00";
+
+  $("endTime").value = item
+
+    ? item.end_time
+
+    : "22:00";
+
+  $("classStatus").value = item
+
+    ? "Rescheduled"
+
+    : "Scheduled";
+
+  $("meetLink").value = item
+
+    ? item.meet_link || ""
+
+    : "";
+
+  $("announcement").value = item
+
+    ? item.announcement || ""
+
+    : "";
+
+  $("classDialog").showModal();
+
+}
+
+
+// =====================================================
+// 19. SAVE CLASS
+// =====================================================
+
+$("classForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  $("classError").textContent = "";
+
+  const activeToken = token;
+
+  const id = $("classId").value;
+
+  const start = $("startTime").value;
+
+  const end = $("endTime").value;
+
+  if (end <= start) {
+
+    $("classError").textContent =
+      "End time must be after start time.";
+
+    return;
+
+  }
+
+  const meet = $("meetLink").value.trim();
+
+  if (meet && !validMeet(meet)) {
+
+    $("classError").textContent =
+      "Enter a valid Google Meet URL.";
+
+    return;
+
+  }
+
+  $("saveClassButton").disabled = true;
+
+  $("saveClassButton").textContent = "Saving...";
+
+  try {
+
+    await api(id ? "updateClass" : "createClass", {
+
+      token: activeToken,
+
+      class_id: id,
+
+      course_id: $("classCourse").value,
+
+      class_date: $("classDate").value,
+
+      start_time: start,
+
+      end_time: end,
+
+      status: $("classStatus").value,
+
+      meet_link: meet,
+
+      announcement: $("announcement").value
+
+    });
+
+    if (token !== activeToken) return;
+
+    $("classDialog").close();
+
+    notify("Class schedule saved successfully.");
+
+    await refreshSchedule(false);
+
+    renderPage();
+
+  } catch(error) {
+
+    $("classError").textContent = error.message;
+
+    if (!$("classDialog").open) {
+      notify(error.message);
+    }
+
+  } finally {
+
+    $("saveClassButton").disabled = false;
+
+    $("saveClassButton").textContent =
+      "Save Class Schedule";
+
+  }
+
+});
+
+
+// =====================================================
+// 20. START, END AND CANCEL CLASS
+// =====================================================
+
+async function updateClassStatus(id, action, button) {
+
+  if (role !== "tutor") return;
+
+  const messages = {
+
+    startClass: "Start this class now?",
+
+    endClass: "Mark this class as completed?",
+
+    cancelClass: "Cancel this scheduled class?"
+
+  };
+
+  if (!confirm(messages[action])) return;
+
+  const activeToken = token;
+
+  button.disabled = true;
+
+  try {
+
+    await api(action, {
+
+      token: activeToken,
+
+      class_id: id
+
+    });
+
+    if (token !== activeToken) return;
+
+    notify("Class status updated.");
+
+    await refreshSchedule(false);
+
+    renderPage();
+
+  } catch(error) {
+
+    notify(error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+}
+
+
+// =====================================================
+// 21. JOIN GOOGLE MEET
+// =====================================================
+
+async function joinClass(id, button) {
+
+  // Open the tab during the direct click interaction
+  // to avoid asynchronous popup blocking.
+
+  const tab = window.open("about:blank","_blank");
+
+  if (!tab) {
+
+    notify("Please allow popups to open Google Meet.");
+
+    return;
+
+  }
+
+  tab.opener = null;
+
+  button.disabled = true;
+
+  try {
+
+    const result = await api("joinClass", {
+
+      token: token,
+
+      class_id: id
+
+    });
+
+    if (!validMeet(result.url)) {
+
+      throw new Error("Invalid meeting link.");
+
+    }
+
+    tab.location.replace(result.url);
+
+  } catch(error) {
+
+    tab.close();
+
+    notify(error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+    updateCountdowns();
+
+  }
+
+}
+
+
+// =====================================================
+// 22. DASHBOARD BUTTON HANDLERS
+// =====================================================
+
+$("dashboardContent").addEventListener("click", event => {
+
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (button.classList.contains("join-button")) {
+
+    joinClass(button.dataset.id,button);
+
+  }
+
+  if (button.classList.contains("edit-button")) {
+
+    openClassEditor(button.dataset.id);
+
+  }
+
+  if (button.classList.contains("status-button")) {
+
+    updateClassStatus(
+      button.dataset.id,
+      button.dataset.action,
+      button
+    );
+
+  }
+
+});
+
+
+// =====================================================
+// 23. TUTOR PROFILE
+// =====================================================
+
+function renderProfile() {
+
+  const settings = dashboard.settings;
+
+  $("dashboardContent").innerHTML = `
+
+    <div class="glass founder">
+
+      <div class="avatar">RB</div>
+
+      <div>
+
+        <div class="eyebrow">Academy Tutor</div>
+
+        <h2>${esc(settings.tutor)}</h2>
+
+        <p>${esc(settings.qualification)}</p>
+
+        <p>${esc(settings.university)}</p>
+
+        <p class="gold">${esc(settings.placement)}</p>
+
+        <p>Phone: ${esc(settings.phone)}</p>
+
+        <p style="overflow-wrap:anywhere">
+
+          Email: ${esc(settings.email)}
+
+        </p>
+
+        <a class="btn"
+           href="${CONFIG.WHATSAPP}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Contact Tutor
+
+        </a>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// 24. LOGOUT
+// =====================================================
+
+async function logout(showMessage = true) {
+
+  const oldToken = token;
+
+  token = "";
+  role = "";
+  dashboard = null;
+  schedule = [];
+
+  clearInterval(syncTimer);
+  clearInterval(countdownTimer);
+
+  $("classDialog").close();
+
+  $("dashboardContent").innerHTML = "";
+
+  $("dashboardHeading").innerHTML = "";
+
+  $("sidebar").innerHTML = "";
+
+  $("dashboardPage").classList.add("hidden");
+
+  $("headerLogout").classList.add("hidden");
+
+  $("publicPage").classList.remove("hidden");
+
+  $("navLinks").classList.remove("hidden","open");
+
+  $("menuToggle").classList.remove("hidden");
+
+  let revoked = true;
+
+  if (oldToken) {
+
+    try {
+
+      await api("logout", { token: oldToken });
+
+    } catch (_) {
+
+      revoked = false;
+
+    }
+
+  }
+
+  if (showMessage) {
+
+    notify(revoked
+
+      ? "Logged out successfully."
+
+      : "Signed out locally. Server logout not confirmed."
+
+    );
+
+  }
+
+  window.scrollTo(0,0);
+
+}
+
+
+// =====================================================
+// 25. WHATSAPP ENQUIRY
+// =====================================================
+
+$("enquiryForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const message =
+
+    "Hello SarGamCS Academy,\n\n" +
+
+    "I am interested in course enrolment.\n\n" +
+
+    "Name: " + $("enquiryName").value + "\n" +
+
+    "Class: " + $("enquiryGrade").value + "\n" +
+
+    "Course: " + $("enquiryCourse").value;
+
+  window.open(
+
+    CONFIG.WHATSAPP + "?text=" +
+
+    encodeURIComponent(message),
+
+    "_blank",
+
+    "noopener,noreferrer"
+
+  );
+
+});
+
+
+// =====================================================
+// 26. APPLICATION INITIALISATION
+// =====================================================
+
+$("year").textContent = new Date().getFullYear();
+
+document.addEventListener("visibilitychange", () => {
+
+  if (!document.hidden && token) {
+
+    syncData();
+
+  }
+
+});
+
+document.querySelectorAll("#navLinks a")
+  .forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      $("navLinks").classList.remove("open");
+
+    });
+
+  });
+
+loadPublicData();
+
+</script>
+
+</body>
+
+</html>
